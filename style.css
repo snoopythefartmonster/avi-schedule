@@ -1,0 +1,715 @@
+/* ============================================
+   FONTS
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600&display=swap');
+
+/* ============================================
+   DESIGN TOKENS — strictly limited to your 7 colors
+   216,193,163 / #e0aeba / #d17484 / #8B253e / #707318 / #aba415 / #fbead6
+   ============================================ */
+:root {
+  --olive:        #707318;   /* app background */
+  --tan:          #d8c1a3;   /* panel backgrounds */
+  --cream:        #fbead6;   /* card / pill surfaces */
+  --blush:        #e0aeba;   /* input backgrounds */
+  --tulip:        #d17484;   /* main accent — calendar bg, buttons, week cards */
+  --crushed-rose: #8b253e;   /* deep accent — headings, dark text, strong buttons */
+  --mustard:      #aba415;   /* highlight — today, active tab, checkboxes */
+
+  --ink:      var(--olive);
+  --ink-soft: var(--tan);
+  --paper:    var(--cream);
+  --paper-dim:var(--blush);
+  --line:     rgba(251,234,214,0.4);
+  --line-soft:rgba(139,37,62,0.18);
+  --text-dark:var(--crushed-rose);
+  --text-light:var(--cream);
+  --muted:    rgba(251,234,214,0.7);
+
+  --clay: var(--tulip);
+  --moss: var(--mustard);
+  --sky:  var(--blush);
+  --plum: var(--crushed-rose);
+  --google: var(--olive);
+
+  --highlight-today:    var(--mustard);
+  --highlight-selected: var(--crushed-rose);
+
+  --radius: 20px;
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text-light);
+  font-family: var(--font-body);
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+/* ============================================
+   HEADER + BRAND (cat + wordmark + bee)
+   ============================================ */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand svg { display: block; }
+.brand-cat { width: 40px; height: 26px; }
+.brand-bee { width: 26px; height: 22px; }
+
+.brand h1 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.55rem;
+  letter-spacing: 0.01em;
+  margin: 0 4px;
+  color: var(--crushed-rose);
+  background: var(--paper);
+  padding: 2px 12px;
+  border-radius: 999px;
+}
+
+.brand-trail {
+  width: 60px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.view-tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--ink-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 4px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--crushed-rose);
+  opacity: 0.65;
+  padding: 7px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.tab-btn.active {
+  background: var(--mustard);
+  color: var(--crushed-rose);
+  opacity: 1;
+}
+
+.view.hidden { display: none; }
+
+/* ============================================
+   MONTH NAV (shared by month + week + day views)
+   ============================================ */
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.month-nav h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  min-width: 160px;
+  text-align: center;
+  margin: 0;
+  color: var(--text-light);
+}
+
+.nav-btn, .today-btn {
+  background: var(--ink-soft);
+  border: 1px solid var(--line-soft);
+  color: var(--crushed-rose);
+  border-radius: 12px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.nav-btn:hover, .today-btn:hover { background: var(--mustard); }
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+}
+
+@media (max-width: 800px) {
+  .main-layout { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   CALENDAR (month view)
+   ============================================ */
+.calendar-wrap {
+  background: var(--tulip);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.weekday-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--tulip);
+  margin-bottom: 10px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 7px;
+}
+
+.day-cell {
+  background: var(--paper);
+  color: var(--text-dark);
+  border-radius: 22px;
+  min-height: 108px;
+  padding: 8px;
+  cursor: pointer;
+  border: 3px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.15s ease;
+  overflow: hidden;
+}
+
+.day-cell:hover { border-color: var(--crushed-rose); }
+
+.day-cell.outside { opacity: 0.5; }
+
+.day-cell.today { border-color: var(--highlight-today); }
+
+.day-cell.selected { border-color: var(--highlight-selected); }
+
+.day-number {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--crushed-rose);
+}
+
+.day-chip {
+  font-size: 0.66rem;
+  line-height: 1.3;
+  padding: 3px 6px;
+  border-radius: 8px;
+  background: rgba(139,37,62,0.08);
+  border-left: 3px solid var(--muted);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.day-chip.chip-clay   { border-left-color: var(--clay); }
+.day-chip.chip-moss   { border-left-color: var(--moss); }
+.day-chip.chip-sky    { border-left-color: var(--sky); }
+.day-chip.chip-plum   { border-left-color: var(--plum); }
+.day-chip.chip-google { border-left-color: var(--google); }
+
+.day-chip .chip-time {
+  font-size: 0.6rem;
+  color: var(--crushed-rose);
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+.day-chip-more {
+  font-size: 0.63rem;
+  color: var(--crushed-rose);
+  font-weight: 600;
+  padding-left: 4px;
+}
+
+/* ============================================
+   SIDE PANEL (month view)
+   ============================================ */
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-block {
+  background: var(--olive);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.panel-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.panel-block h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--mustard);
+}
+
+.muted { color: var(--cream); opacity: 0.6; font-size: 0.9rem; }
+
+.event-list, .task-list {
+  list-style: none;
+  margin: 10px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.event-item, .task-item {
+  background: var(--paper);
+  color: var(--text-dark);
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.event-item .tag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.dot-clay   { background: var(--clay); }
+.dot-moss   { background: var(--moss); }
+.dot-sky    { background: var(--sky); }
+.dot-plum   { background: var(--plum); }
+.dot-google { background: var(--google); }
+
+.event-item .event-text { flex: 1; }
+.event-item .event-time { display: block; font-size: 0.75rem; color: var(--crushed-rose); opacity: 0.7; }
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--crushed-rose);
+  opacity: 0.5;
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+.delete-btn:hover { opacity: 1; }
+
+.task-item.done .task-label { text-decoration: line-through; opacity: 0.5; }
+.task-item input[type="checkbox"] { margin-top: 3px; accent-color: var(--mustard); }
+.task-label { flex: 1; }
+
+/* ============================================
+   BUTTONS + FORMS
+   ============================================ */
+.primary-btn {
+  background: var(--tulip);
+  color: var(--cream);
+  border: none;
+  border-radius: 14px;
+  padding: 9px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  font-family: var(--font-body);
+}
+
+.secondary-btn {
+  background: var(--crushed-rose);
+  border: none;
+  color: var(--cream);
+  border-radius: 14px;
+  padding: 9px 14px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+.task-form {
+  display: flex;
+  gap: 6px;
+}
+
+.task-form input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: none;
+  background: var(--paper-dim);
+  color: var(--text-dark);
+  font-family: var(--font-body);
+}
+
+/* ============================================
+   STICKY NOTES — pink card, cream pill notes, top-right +
+   ============================================ */
+.note-panel {
+  background: var(--tulip);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.note-panel .panel-block-head h3 { color: var(--crushed-rose); }
+
+.note-round-btn {
+  background: var(--crushed-rose);
+  color: var(--cream);
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.note-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.note-card {
+  background: var(--cream);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  position: relative;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-left: 5px solid var(--muted);
+}
+
+.note-card.note-clay    { border-left-color: var(--tulip); }
+.note-card.note-moss    { border-left-color: var(--mustard); }
+.note-card.note-sky     { border-left-color: var(--blush); }
+.note-card.note-plum    { border-left-color: var(--crushed-rose); }
+.note-card.note-olive   { border-left-color: var(--olive); }
+.note-card.note-tan     { border-left-color: var(--tan); }
+
+.note-card .delete-btn {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+}
+
+/* Note-composer modal color swatches reuse .color-swatch below */
+.color-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.color-swatch.active { border-color: var(--crushed-rose); transform: scale(1.12); }
+.note-color-picker { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+
+/* ============================================
+   WEEK VIEW — pink cards, cream pills, top-right +
+   ============================================ */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.week-day-col {
+  background: var(--tulip);
+  border-radius: 22px;
+  padding: 10px 8px;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 3px solid transparent;
+  min-width: 0;
+}
+
+.week-day-col.is-today { border-color: var(--highlight-today); }
+
+.week-day-heading-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.week-day-heading {
+  text-align: left;
+  font-family: var(--font-display);
+}
+
+.week-day-heading .wd-name {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--crushed-rose);
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.week-day-heading .wd-num {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--crushed-rose);
+}
+
+.week-add-btn {
+  background: var(--crushed-rose);
+  color: var(--cream);
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.week-task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.week-task-pill {
+  background: var(--cream);
+  color: var(--text-dark);
+  border-radius: 999px;
+  padding: 6px 8px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.week-task-pill .wd-chip-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.week-task-pill.done { opacity: 0.55; }
+.week-task-pill.done .wd-chip-label { text-decoration: line-through; }
+
+.week-task-pill input[type="checkbox"] { margin: 0; flex-shrink: 0; accent-color: var(--crushed-rose); }
+.week-task-pill .delete-btn { font-size: 0.68rem; flex-shrink: 0; color: var(--crushed-rose); opacity: 0.6; }
+.week-task-pill .delete-btn:hover { opacity: 1; }
+
+@media (max-width: 900px) {
+  .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .week-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   DAY VIEW — single big pink card
+   ============================================ */
+.day-card {
+  max-width: 420px;
+  margin: 12px auto 0;
+  background: var(--tulip);
+  color: var(--text-dark);
+  border-radius: 28px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 3px solid transparent;
+}
+
+.day-card.is-today { border-color: var(--highlight-today); }
+
+.day-card-heading-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.day-card-heading { text-align: left; font-family: var(--font-display); }
+
+.day-card-heading .dc-name {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crushed-rose);
+  font-weight: 700;
+  font-family: var(--font-body);
+}
+
+.day-card-heading .dc-num {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--crushed-rose);
+}
+
+.day-card .week-task-list { gap: 8px; }
+.day-card .week-task-pill { font-size: 0.85rem; padding: 9px 12px; }
+.day-card .week-add-btn { width: 34px; height: 34px; font-size: 1.2rem; }
+
+/* ============================================
+   MODAL
+   ============================================ */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(139,37,62,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.hidden { display: none; }
+
+.modal-card {
+  background: var(--paper);
+  color: var(--text-dark);
+  border-radius: var(--radius);
+  padding: 24px;
+  width: 100%;
+  max-width: 380px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-card h3 {
+  font-family: var(--font-display);
+  margin-top: 0;
+  color: var(--crushed-rose);
+}
+
+.modal-card label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin: 12px 0 4px;
+}
+
+.modal-card input,
+.modal-card textarea,
+.modal-card select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  font-family: var(--font-body);
+  background: var(--blush);
+  color: var(--text-dark);
+  font-size: 16px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--crushed-rose);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   MOBILE / SMALL SCREEN ADJUSTMENTS
+   ============================================ */
+@media (max-width: 600px) {
+  .app { padding: 16px 12px 40px; }
+
+  .app-header { flex-direction: column; align-items: flex-start; }
+  .view-tabs { width: 100%; }
+  .tab-btn { flex: 1; text-align: center; }
+
+  .month-nav { justify-content: space-between; }
+  .month-nav h2 { min-width: 0; font-size: 1.05rem; }
+
+  .calendar-wrap { padding: 10px; }
+  .weekday-row { font-size: 0.72rem; }
+
+  .day-cell { min-height: 74px; padding: 5px; border-radius: 16px; }
+  .day-number { font-size: 0.8rem; }
+  .day-chip { display: none; }
+
+  .day-cell.has-events::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--crushed-rose);
+    align-self: center;
+    margin-top: auto;
+  }
+
+  .modal-card { padding: 18px; }
+  .day-card { padding: 18px 16px; }
+}
